@@ -1,0 +1,22 @@
+Navigation:
+  NavigationBar:
+    BeforeNavigation: "LiquidDock"
+    AdditionalItems: ""
+    AfterNavigation: ""
+
+Dashboard:
+  Global:
+    BeforeSection: "VicPageHead"
+    AfterSection: ""
+  Serverlist:
+    BeforeContent: "VicDashboard"
+    AfterContent: ""
+
+Server:
+  Terminal:
+    BeforeContent: ""
+    AdditionalPowerButtons: ""
+    BeforeInformation: "VicStats"
+    AfterInformation: ""
+    CommandRow: ""
+    AfterContent: "VicCharts"
