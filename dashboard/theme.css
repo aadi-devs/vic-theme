@@ -1799,9 +1799,9 @@ div.absolute.bg-white.rounded.border .text-red-500, div.absolute.bg-white.rounde
 #app .bg-neutral-700, #app .bg-gray-700 { background-color: rgba(255, 214, 190, 0.07) !important; }
 #app .bg-neutral-600, #app .bg-gray-600 { background-color: rgba(255, 214, 190, 0.13) !important; }
 #app .hover\:bg-neutral-600:hover, #app .hover\:bg-gray-600:hover { background-color: rgba(255, 214, 190, 0.16) !important; }
-#app [class*='FileObjectRow'], #app [class*='FileObjectRow'] > * { background-color: transparent !important; }
-#app [class*='FileObjectRow'] { background: rgba(255, 214, 190, 0.05) !important; border-bottom: 1px solid rgba(255, 230, 212, 0.08) !important; transition: background .2s; }
-#app [class*='FileObjectRow']:hover { background: rgba(255, 214, 190, 0.1) !important; }
+#app [class*='FileObjectRow'] > * { background-color: transparent !important; }
+#app [class*='FileObjectRow___StyledDiv-'] { background: rgba(255, 214, 190, 0.05) !important; border-bottom: 1px solid rgba(255, 230, 212, 0.08) !important; transition: background .2s; }
+#app [class*='FileObjectRow___StyledDiv-']:hover { background: rgba(255, 214, 190, 0.1) !important; }
 #app .bg-blue-500, #app .bg-blue-600, #app .bg-blue-700, #app .bg-primary-500, #app .bg-primary-600 { background-color: #fff1e6 !important; color: #2a1d18 !important; }
 #app [class*='bg-blue-'][class*='text-'], #app .bg-blue-600 * { color: #2a1d18 !important; }
 #app pre, #app [class*='Startup'] code, #app .font-mono.bg-neutral-900 { font-size: 13px !important; }
@@ -1824,3 +1824,12 @@ div.absolute.bg-white.rounded.border .text-red-500, div.absolute.bg-white.rounde
 #app button[class~='!bg-blue-600'] { border-radius: 999px !important; -webkit-text-fill-color: #7fdcc2 !important; font-weight: 750 !important; }
 #app button[class~='!bg-blue-600']:disabled { opacity: 1 !important; }
 #app button[class*='style-module_4LBM1DKx'] { border-radius: 999px !important; }
+
+/* File list: rows are the draggable list items inside the file manager; colour them by structure too */
+
+#app [class*='FileObjectRow'] *, #app [class*='FileObjectRow'] > *, #app [class*='FileObjectRow___StyledDiv2'] { background-color: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
+#app [class*='FileObjectRow'] button, #app [class*='FileObjectRow'] [class*='DropdownButton'] { border-radius: 999px !important; }
+/* rows are <a class="active"> links: keep the nav-pill look away from them */
+#app [class*='PageContentBlock'] a[class*='style-module'].active, #app [class*='ContentContainer'] a.active { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+#app [class*='FileObjectRow___StyledDiv-'] { border-radius: 0 !important; }
+#app [class*='FileObjectRow___StyledDiv-']:hover { background: rgba(255, 214, 190, 0.1) !important; }
