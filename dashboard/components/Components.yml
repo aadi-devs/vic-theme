@@ -1,5 +1,9 @@
 Navigation:
   Routes:
+    - Name: "Players"
+      Path: "/players"
+      Type: "server"
+      Component: "PlayerManager"
     - Name: "Versions"
       Path: "/versions"
       Type: "server"
