@@ -1845,3 +1845,10 @@ div.absolute.bg-white.rounded.border .text-red-500, div.absolute.bg-white.rounde
 #app [class*='FileObjectRow___StyledDiv-'] { background: transparent !important; border-bottom: 0 !important; }
 #app [class*='ContentContainer'] a[class*='style-module'].active:has([class*='FileObjectRow']) { background: rgba(255,214,190,.05) !important; border-bottom: 1px solid rgba(255,230,212,.08) !important; transition: background .2s; }
 #app [class*='ContentContainer'] a[class*='style-module'].active:has([class*='FileObjectRow']):hover { background: rgba(255,214,190,.1) !important; }
+
+/* 22. files list: match prototype table (transparent rows, hairline dividers, no inner box) */
+#app [class*='ContentContainer'] div[class*='style-module']:has(> a.active [class*='FileObjectRow']),
+#app [class*='ContentContainer'] div[class*='style-module']:has(> a [class*='FileObjectRow']) { background: transparent !important; background-color: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; }
+#app [class*='ContentContainer'] a[class*='style-module'].active:has([class*='FileObjectRow']) { background: transparent !important; border-bottom: 1px solid rgba(255,230,212,.08) !important; border-radius: 0 !important; }
+#app [class*='ContentContainer'] a[class*='style-module'].active:has([class*='FileObjectRow']):last-child { border-bottom: 0 !important; }
+#app [class*='ContentContainer'] a[class*='style-module'].active:has([class*='FileObjectRow']):hover { background: rgba(255,230,212,.05) !important; }

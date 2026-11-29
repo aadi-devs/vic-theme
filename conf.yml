@@ -3,7 +3,7 @@ info:
   identifier: "victheme"
   description: "A warm, translucent liquid-glass theme for the Pterodactyl client area and admin panel."
   flags: ""
-  version: "1.16.0"
+  version: "1.16.1"
   target: "beta-2026-09"
   author: "DreamNodes"
   icon: ""
