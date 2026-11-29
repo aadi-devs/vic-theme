@@ -3,7 +3,7 @@ info:
   identifier: "victheme"
   description: "A warm, translucent liquid-glass theme for the Pterodactyl client area and admin panel."
   flags: ""
-  version: "1.18.0"
+  version: "1.19.0"
   target: "beta-2026-09"
   author: "DreamNodes"
   icon: ""
@@ -30,7 +30,7 @@ requests:
   app: ""
   routers:
     application: ""
-    client: ""
+    client: "routers/client.php"
     web: ""
 
 database:

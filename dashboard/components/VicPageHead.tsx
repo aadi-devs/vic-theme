@@ -14,6 +14,7 @@ const PAGES: Array<[RegExp, string, string]> = [
     [/^\/server\/[^/]+\/network/, 'Network', 'Ports this server can use.'],
     [/^\/server\/[^/]+\/startup/, 'Startup', 'How the server boots, and the settings the egg exposes.'],
     [/^\/server\/[^/]+\/players/, 'Players', 'See who is online and manage operators, the whitelist and bans.'],
+    [/^\/server\/[^/]+\/import/, 'SFTP Import', 'Copy files from another host straight into this server.'],
     [/^\/server\/[^/]+\/versions/, 'Versions', 'Switch this server to any Minecraft version or software.'],
     [/^\/server\/[^/]+\/settings/, 'Settings', 'SFTP access, server name and reinstall.'],
     [/^\/server\/[^/]+\/activity/, 'Activity', 'Everything done on this server, by everyone with access.'],

@@ -1,5 +1,9 @@
 Navigation:
   Routes:
+    - Name: "Import"
+      Path: "/import"
+      Type: "server"
+      Component: "SftpImporter"
     - Name: "Players"
       Path: "/players"
       Type: "server"
