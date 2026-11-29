@@ -13,6 +13,7 @@ const PAGES: Array<[RegExp, string, string]> = [
     [/^\/server\/[^/]+\/backups/, 'Backups', 'Locked backups are never deleted automatically.'],
     [/^\/server\/[^/]+\/network/, 'Network', 'Ports this server can use.'],
     [/^\/server\/[^/]+\/startup/, 'Startup', 'How the server boots, and the settings the egg exposes.'],
+    [/^\/server\/[^/]+\/versions/, 'Versions', 'Switch this server to any Minecraft version or software.'],
     [/^\/server\/[^/]+\/settings/, 'Settings', 'SFTP access, server name and reinstall.'],
     [/^\/server\/[^/]+\/activity/, 'Activity', 'Everything done on this server, by everyone with access.'],
     [/^\/account\/api/, 'API credentials', 'Keys for scripts and bots that act on your account.'],

@@ -1,4 +1,9 @@
 Navigation:
+  Routes:
+    - Name: "Versions"
+      Path: "/versions"
+      Type: "server"
+      Component: "VersionChanger"
   NavigationBar:
     BeforeNavigation: "LiquidDock"
     AdditionalItems: ""
