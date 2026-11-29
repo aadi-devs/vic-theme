@@ -48,7 +48,7 @@ export default () => {
                     const a = m[4] === undefined ? 1 : +m[4];
                     if (a > 0.25 && b - r >= 14 && b >= g) {
                         el.dataset.vicSw = '1';
-                        el.style.setProperty('background-color', 'rgba(255,214,190,0.06)', 'important');
+                        el.style.setProperty('background-color', el.offsetWidth < 70 ? 'transparent' : 'rgba(255,214,190,0.06)', 'important');
                         el.style.setProperty('border-radius', getComputedStyle(el).borderRadius, 'important');
                     }
                 });

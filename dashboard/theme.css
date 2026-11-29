@@ -1833,3 +1833,15 @@ div.absolute.bg-white.rounded.border .text-red-500, div.absolute.bg-white.rounde
 #app [class*='PageContentBlock'] a[class*='style-module'].active, #app [class*='ContentContainer'] a.active { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
 #app [class*='FileObjectRow___StyledDiv-'] { border-radius: 0 !important; }
 #app [class*='FileObjectRow___StyledDiv-']:hover { background: rgba(255, 214, 190, 0.1) !important; }
+
+/* 21. Fixes from live screenshots */
+#app #NavigationBar, #app #NavigationBar.bg-neutral-900, #app #NavigationBar[class*='bg-'] { background: transparent !important; background-color: transparent !important; box-shadow: none !important; }
+#app [class*='FileObjectRow'] , #app [class*='FileObjectRow'] * { color: #fbeee4 !important; }
+#app [class*='FileObjectRow'] svg { color: #ffcfb4 !important; }
+#app [class*='FileObjectRow'] [class*='StyledDiv2'] { color: #fbeee4 !important; }
+#app [class*='FileObjectRow'] [class*='bg-'], #app [class*='FileObjectRow'] [class*='FileObjectRow___'] , #app [data-vic-sw] { }
+#app [class*='FileObjectRow'] [class*='bg-'] { background: transparent !important; background-color: transparent !important; }
+/* the whole row is the <a>; its first div is only the icon cell */
+#app [class*='FileObjectRow___StyledDiv-'] { background: transparent !important; border-bottom: 0 !important; }
+#app [class*='ContentContainer'] a[class*='style-module'].active:has([class*='FileObjectRow']) { background: rgba(255,214,190,.05) !important; border-bottom: 1px solid rgba(255,230,212,.08) !important; transition: background .2s; }
+#app [class*='ContentContainer'] a[class*='style-module'].active:has([class*='FileObjectRow']):hover { background: rgba(255,214,190,.1) !important; }
