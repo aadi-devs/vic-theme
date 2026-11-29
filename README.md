@@ -3,7 +3,7 @@
 ## Vic Theme (Blueprint extension for Pterodactyl)
 
 Source of the extension is in this repo root (`conf.yml`, `dashboard/`, `admin/`).
-Built package: `releases/victheme-1.17.0.blueprint`.
+Built package: `releases/victheme-1.17.1.blueprint`.
 
 Install on a panel (test on a copy first):
 
