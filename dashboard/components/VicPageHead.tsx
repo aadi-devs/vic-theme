@@ -38,7 +38,7 @@ export default () => {
         const sweep = () => {
             cancelAnimationFrame(sweepRaf);
             sweepRaf = requestAnimationFrame(() => {
-                const all = document.querySelectorAll<HTMLElement>('#app *');
+                const all = document.querySelectorAll<HTMLElement>('#app *, [role="dialog"] *, [class*="Modal__"] *');
                 if (all.length > 2500) return;
                 all.forEach((el) => {
                     if (el.closest('.vic-dock,.vic-ph,[class*="vic-"],svg,.xterm,[class*="terminal"]') || el.dataset.vicSw) return;
@@ -48,7 +48,7 @@ export default () => {
                     const a = m[4] === undefined ? 1 : +m[4];
                     if (a > 0.25 && b - r >= 14 && b >= g) {
                         el.dataset.vicSw = '1';
-                        el.style.setProperty('background-color', el.offsetWidth < 70 ? 'transparent' : 'rgba(255,214,190,0.06)', 'important');
+                        el.style.setProperty('background-color', el.offsetWidth < 70 ? 'transparent' : el.closest('[role="dialog"],[class*="Modal__"]') ? 'rgba(59,46,41,0.96)' : 'rgba(255,214,190,0.06)', 'important');
                         el.style.setProperty('border-radius', getComputedStyle(el).borderRadius, 'important');
                     }
                 });

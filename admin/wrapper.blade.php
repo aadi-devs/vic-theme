@@ -565,6 +565,14 @@ ul.nav-tabs.vic-slide > li > a { position: relative; z-index: 1; }
   .vic-dock-tip { display: none !important; }
 }
 
+/* admin top bar: one clean pill, no rectangle behind it */
+.skin-blue .main-header { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 0 !important; overflow: visible !important; }
+.skin-blue .main-header::before { content: ''; position: absolute; inset: 0; z-index: 0; border-radius: 999px; background: linear-gradient(160deg, rgba(255,214,190,.18), rgba(255,214,190,.06)), rgba(44,32,29,.5); border: 1px solid rgba(255,214,190,.3);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 40px rgba(0,0,0,.4); pointer-events: none; display: block; }
+.skin-blue .main-header > * { position: relative; z-index: 1; }
+.skin-blue .main-header .navbar, .skin-blue .main-header .logo { box-shadow: none !important; border: 0 !important; background: transparent !important; }
+.skin-blue .main-header .navbar, .skin-blue .main-header .logo { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
 </style>
 <script>
 (function () {
