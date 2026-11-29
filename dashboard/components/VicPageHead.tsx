@@ -32,8 +32,31 @@ export default () => {
                 const k = /^(delete|remove|disable|reinstall|revoke|stop|kill|reset|cancel backup)/i.test(t) ? 'd' : /^(restart|cancel|close|back|launch|download|restore|lock|unlock|make primary|copy)/i.test(t) ? 's' : /^(start)/i.test(t) ? 'g' : t ? 'p' : '';
                 if (k && b.dataset.vic !== k) b.dataset.vic = k;
             });
+        // Sweep: anything the panel still paints a stock blue-grey is recoloured to warm glass,
+        // whatever its class name is in this panel build.
+        let sweepRaf = 0;
+        const sweep = () => {
+            cancelAnimationFrame(sweepRaf);
+            sweepRaf = requestAnimationFrame(() => {
+                const all = document.querySelectorAll<HTMLElement>('#app *');
+                if (all.length > 2500) return;
+                all.forEach((el) => {
+                    if (el.closest('.vic-dock,.vic-ph,[class*="vic-"],svg,.xterm,[class*="terminal"]') || el.dataset.vicSw) return;
+                    const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);
+                    if (!m) return;
+                    const [r, g, b] = [+m[1], +m[2], +m[3]];
+                    const a = m[4] === undefined ? 1 : +m[4];
+                    if (a > 0.25 && b - r >= 14 && b >= g) {
+                        el.dataset.vicSw = '1';
+                        el.style.setProperty('background-color', 'rgba(255,214,190,0.06)', 'important');
+                        el.style.setProperty('border-radius', getComputedStyle(el).borderRadius, 'important');
+                    }
+                });
+            });
+        };
+        sweep();
         tag();
-        const mo = new MutationObserver(tag);
+        const mo = new MutationObserver(() => { tag(); sweep(); });
         mo.observe(document.body, { childList: true, subtree: true });
         return () => mo.disconnect();
     }, []);
