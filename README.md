@@ -26,3 +26,6 @@ Panel-side crash/OOM alerts run every minute via a Blueprint schedule (`console/
 1. Edit `storage/dreamnodes-monitor.json` on the panel (created on first run): set `enabled: true` and your Discord `webhook`.
 2. Ensure Pterodactyl's scheduler cron is active (`* * * * * php /var/www/pterodactyl/artisan schedule:run`).
 Crashes are distinguished from clean stops by checking `server:power.*` activity in the last 3 minutes; node-unreachable is not treated as a crash. If memory was ≥ `oom_percent` just before the crash, it's flagged as a likely OOM.
+
+## 1.21.0 — in-panel Spark view
+The Performance tab now shows a full Spark-style view from the monitor plugin: TPS (1/5/15m), tick-time min/median/95th/max, CPU (process+system+load), heap + GC, threads, players, per-world entities/chunks, per-plugin tick share, and last crash. The plugin (v1.1.0) writes `plugins/DreamNodesMonitor/metrics.json` every few seconds; the tab reads it via the file API. Re-host the updated jar so servers pull it.
