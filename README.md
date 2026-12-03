@@ -3,7 +3,7 @@
 ## Vic Theme (Blueprint extension for Pterodactyl)
 
 Source of the extension is in this repo root (`conf.yml`, `dashboard/`, `admin/`).
-Built package: `releases/victheme-1.19.0.blueprint`.
+Built package: `releases/victheme-1.20.0.blueprint`.
 
 Install on a panel (test on a copy first):
 
@@ -18,3 +18,11 @@ A "Players" tab: online players (via console `list`), all players seen, operator
 
 ## SFTP importer
 An "Import" tab: connect to any remote SFTP (old host, VPS), scan a folder, tick what to bring over, and copy it into the server with progress, pause/resume and per-file errors. Runs through a Blueprint client route (routers/client.php) using the panel's phpseclib and Wings; credentials are never stored; private/local addresses are refused.
+
+## Performance tab + crash alerts
+A "Performance" tab on each server: live CPU, memory, disk and network graphs from the console websocket stats stream (client-only).
+
+Panel-side crash/OOM alerts run every minute via a Blueprint schedule (`console/watch.php`). Setup:
+1. Edit `storage/dreamnodes-monitor.json` on the panel (created on first run): set `enabled: true` and your Discord `webhook`.
+2. Ensure Pterodactyl's scheduler cron is active (`* * * * * php /var/www/pterodactyl/artisan schedule:run`).
+Crashes are distinguished from clean stops by checking `server:power.*` activity in the last 3 minutes; node-unreachable is not treated as a crash. If memory was ≥ `oom_percent` just before the crash, it's flagged as a likely OOM.

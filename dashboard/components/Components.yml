@@ -1,5 +1,9 @@
 Navigation:
   Routes:
+    - Name: "Performance"
+      Path: "/performance"
+      Type: "server"
+      Component: "PerfMonitor"
     - Name: "Import"
       Path: "/import"
       Type: "server"

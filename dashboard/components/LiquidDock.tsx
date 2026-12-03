@@ -32,6 +32,7 @@ const ICONS: Record<string, string> = {
     network:
         '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 3 5.5 3 8s-.5 5.5-3 8c-2.5-2.5-3-5.5-3-8s.5-5.5 3-8z"/>',
     startup: '<path d="M8 5v14l11-7z"/>',
+    performance: '<path d="M3 12a9 9 0 0118 0"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.6"/>',
     players: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h2M14 9h2M9 14h6"/>',
     import: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>',
     versions: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
@@ -40,7 +41,7 @@ const ICONS: Record<string, string> = {
     extra: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
 };
 
-const SERVER_PAGES = ['files', 'databases', 'schedules', 'users', 'backups', 'network', 'startup', 'players', 'versions', 'import', 'settings', 'activity'];
+const SERVER_PAGES = ['files', 'databases', 'schedules', 'users', 'backups', 'network', 'startup', 'performance', 'players', 'versions', 'import', 'settings', 'activity'];
 
 const iconFor = (href: string): string => {
     if (href.startsWith('/admin')) return 'admin';

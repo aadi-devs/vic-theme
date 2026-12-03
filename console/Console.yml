@@ -1,0 +1,5 @@
+Console:
+  - Signature: "watch"
+    Description: "DreamNodes Monitor: crash and out-of-memory Discord alerts"
+    Path: "watch.php"
+    Interval: "everyMinute"

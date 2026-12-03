@@ -2002,3 +2002,28 @@ div.absolute.bg-white.rounded.border .text-red-500, div.absolute.bg-white.rounde
 .vic-sf-fail div { display: grid; }
 .vic-sf-fail b { font-size: 12.5px; font-family: 'JetBrains Mono', monospace; }
 .vic-sf-fail small { font-size: 11.5px; color: #ffc2b0; }
+
+/* 27. Performance monitor */
+.vic-pf-off { color: #c9b3a4; font-size: 13.5px; }
+.vic-pf-spark { width: 100%; display: block; }
+.vic-pf-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.vic-pf-tile { display: grid; gap: 4px; }
+.vic-pf-tile-h { display: flex; align-items: center; justify-content: space-between; }
+.vic-pf-tile-h small { font-size: 11px; font-weight: 700; color: #c9b3a4; text-transform: uppercase; letter-spacing: .04em; }
+.vic-pf-tile-h em { font-style: normal; font-size: 12px; font-weight: 800; color: #ffcf9e; }
+.vic-pf-tile-h em.hot { color: #ff9a80; }
+.vic-pf-tile b { font-size: 23px; letter-spacing: -.03em; }
+.vic-pf-tile span { font-size: 12px; color: #c9b3a4; }
+.vic-pf-tile .vic-pf-spark { margin-top: 8px; }
+.vic-pf-barwrap { margin-top: 10px; height: 8px; border-radius: 999px; background: rgba(10,6,5,.4); overflow: hidden; border: 1px solid rgba(255,230,212,.1); }
+.vic-pf-barwrap i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a9d4f3, #d9ecff); }
+.vic-pf-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .vic-pf-charts { grid-template-columns: 1fr; } }
+.vic-pf-charts .vic-vc-h { margin-bottom: 10px; }
+.vic-pf-charts h3 { margin: 0; font-size: 14px; flex: 1; }
+.vic-pf-now { font-size: 14px; font-weight: 800; color: #fbeee4; font-family: 'JetBrains Mono', monospace; }
+.vic-pf-foot { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.vic-pf-foot > div { display: grid; gap: 2px; }
+.vic-pf-foot small { font-size: 11px; font-weight: 700; color: #c9b3a4; text-transform: uppercase; letter-spacing: .04em; }
+.vic-pf-foot b { font-size: 18px; }
+.vic-pf-foot p { margin: 0 0 0 auto; font-size: 12px; color: #c9b3a4; max-width: 280px; }
