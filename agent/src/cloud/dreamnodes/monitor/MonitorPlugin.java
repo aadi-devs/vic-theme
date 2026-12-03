@@ -71,6 +71,10 @@ public class MonitorPlugin extends JavaPlugin {
     private File dir;
     private Object server;
 
+    // world stats are collected on the main thread (Paper forbids off-thread
+    // world access) and cached here for the async writer to read.
+    private volatile String worldsCache = "[]";
+
     // JDK management beans
     private Object osBean;
     private Method mProcCpu, mSysCpu;
@@ -86,6 +90,7 @@ public class MonitorPlugin extends JavaPlugin {
         detectCrash();
         setupBeans();
         if (!enabled) { log.info("DreamNodes Monitor disabled in config.yml."); return; }
+        scheduleWorldCollector();
         running = true;
         worker = new Thread(this::loop, "DreamNodes-Monitor");
         worker.setDaemon(true);
@@ -297,7 +302,7 @@ public class MonitorPlugin extends JavaPlugin {
             j.append(",\"tpsHistory\":").append(arr(tpsHist));
             j.append(",\"msptHistory\":").append(arr(msptHist));
             j.append(",\"cpuHistory\":").append(arr(cpuHist));
-            j.append(",\"worlds\":").append(worldsJson());
+            j.append(",\"worlds\":").append(worldsCache);
             j.append(",\"plugins\":").append(pluginsJson());
             j.append('}');
 
@@ -369,7 +374,28 @@ public class MonitorPlugin extends JavaPlugin {
         try { return ((java.lang.management.OperatingSystemMXBean) osBean).getSystemLoadAverage(); } catch (Throwable ignored) { return -1; }
     }
 
-    private String worldsJson() {
+    /** Register a repeating main-thread task that refreshes {@link #worldsCache}.
+        World access must happen on the server thread, so we cannot do it in the
+        async writer. */
+    private void scheduleWorldCollector() {
+        try {
+            Object sched = call(server, "getScheduler");
+            if (sched == null) return;
+            Runnable collector = () -> { try { worldsCache = buildWorlds(); } catch (Throwable ignored) {} };
+            for (Method mm : sched.getClass().getMethods()) {
+                if (mm.getName().equals("runTaskTimer") && mm.getParameterCount() == 4
+                        && mm.getParameterTypes()[1].isInstance(collector)) {
+                    mm.invoke(sched, this, collector, 40L, 100L); // every 100 ticks (~5s)
+                    return;
+                }
+            }
+            log.fine("No runTaskTimer(Plugin,Runnable,long,long) found — world stats disabled.");
+        } catch (Throwable t) {
+            log.fine("world collector: " + t.getMessage());
+        }
+    }
+
+    private String buildWorlds() {
         StringBuilder b = new StringBuilder("[");
         try {
             Object ws = call(server, "getWorlds");
