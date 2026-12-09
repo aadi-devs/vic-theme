@@ -1,5 +1,9 @@
 Navigation:
   Routes:
+    - Name: "Plugins"
+      Path: "/plugins"
+      Type: "server"
+      Component: "PluginManager"
     - Name: "Performance"
       Path: "/performance"
       Type: "server"

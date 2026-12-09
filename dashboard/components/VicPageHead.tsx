@@ -13,6 +13,7 @@ const PAGES: Array<[RegExp, string, string]> = [
     [/^\/server\/[^/]+\/backups/, 'Backups', 'Locked backups are never deleted automatically.'],
     [/^\/server\/[^/]+\/network/, 'Network', 'Ports this server can use.'],
     [/^\/server\/[^/]+\/startup/, 'Startup', 'How the server boots, and the settings the egg exposes.'],
+    [/^\/server\/[^/]+\/plugins/, 'Plugins', 'Browse, install and update plugins and mods in one click.'],
     [/^\/server\/[^/]+\/performance/, 'Performance', 'TPS, tick time, CPU, memory, GC, per-plugin timings and worlds — plus live container stats.'],
     [/^\/server\/[^/]+\/players/, 'Players', 'See who is online and manage operators, the whitelist and bans.'],
     [/^\/server\/[^/]+\/import/, 'SFTP Import', 'Copy files from another host straight into this server.'],
